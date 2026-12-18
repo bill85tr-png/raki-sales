@@ -1,0 +1,34 @@
+{
+  "name": "raki-sales",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-18",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/auth/*"
+    ]
+  },
+  "vars": {
+    "APP_ORIGIN": "https://raki-sales.bill85tr.workers.dev",
+    "GOOGLE_CLIENT_ID": "1064728715226-3blmbdml5olb6l1tqcvhdmcv141ck4jg.apps.googleusercontent.com"
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "SESSIONS",
+        "class_name": "DriveSession"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "drive-session-v1",
+      "new_sqlite_classes": [
+        "DriveSession"
+      ]
+    }
+  ]
+}
